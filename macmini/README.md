@@ -69,6 +69,18 @@ Backs up the whole computer.
 - Preference pane: `/Library/PreferencePanes/Backblaze Settings Launcher.prefPane`
 - Remove: use the uninstaller from Backblaze (the official one removes the items above). Then make sure that the items above are gone.
 
+## Podman
+
+Container engine. Installed with Homebrew.
+
+- Binary: Homebrew formula `podman` (`/opt/homebrew/bin/podman`)
+- Machines (VMs): none yet. List them with `podman machine list`.
+- Config and data: none yet. If created, they are in `~/.config/containers` and `~/.local/share/containers`.
+- Remove:
+  1. Remove all machines: `podman machine rm <name>` for each one.
+  2. `brew uninstall podman`
+  3. `rm -rf ~/.config/containers ~/.local/share/containers`, if they exist.
+
 ## SSH key for GitHub
 
 - Key: `~/.ssh/id_ecdsa` (public key: `~/.ssh/id_ecdsa.pub`)
@@ -81,4 +93,5 @@ Backs up the whole computer.
 
 ## Changelog
 
+- 2026-12-21: Added Podman (already installed).
 - 2026-12-21: Started this record with the software already installed: Homebrew, Oh My Zsh, Volta, Rex, Backblaze, and the GitHub SSH key.
