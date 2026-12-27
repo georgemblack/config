@@ -81,6 +81,20 @@ Makes the HTTP port of the knot public, with no open ports on the router. Git ov
 - Token: `TUNNEL_TOKEN` in `/opt/knot/.env`. It is a secret. Get it again with `cf tunnels token get <tunnel-id>`.
 - The container has a fixed address on the Docker network. The knot trusts that address for the `x-forwarded-for` header, so that rate limits apply to each visitor.
 
+## Git pushes from the Mac
+
+The knot accepts pushes over HTTPS, through the tunnel. The settings are in the `.git/config` file of each repo. This repo has them.
+
+- `origin`: fetches from GitHub. Pushes to GitHub and to the knot.
+- `tangled`: fetches from the knot and pushes to the knot.
+- Sign-in: the `tangled` CLI is the git credential helper for the knot. It gets a new token for each push.
+- Hash format: SHA-1, the same as on GitHub
+- Size limit: Cloudflare limits one upload to 100 MB on the Free and Pro plans. On the local network, SSH on port `2222` of the Pi does not have this limit.
+
+## To do
+
+- Set up backups of the data folder.
+
 ## Cleanup
 
 Do these in order when the knot is no longer necessary. The steps on the Pi need the SSH key, so do them first.
@@ -102,6 +116,8 @@ In Cloudflare:
 On the Mac (remove the passphrase before you delete the key, because the command reads the key file):
 
 - Remove the passphrase from the macOS Keychain and the key from the SSH agent: `ssh-add --apple-use-keychain -d ~/.ssh/knot`
+- In each repo that pushes to the knot, remove the knot push address from `origin`, the `tangled` remote and the `credential` section for the knot: `git config --unset-all remote.origin.pushurl`, `git remote remove tangled`, then `git config --remove-section credential.https://<knot-domain>`
+- Sign out of the `tangled` CLI: `tangled auth logout`
 - Delete the SSH key: `rm ~/.ssh/knot ~/.ssh/knot.pub`
 - Remove the `Host` block for the Pi from `~/.ssh/config`
 - Remove the Pi from `~/.ssh/known_hosts`: `ssh-keygen -R <hostname>.local`
