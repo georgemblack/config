@@ -83,7 +83,7 @@ Makes the HTTP port of the knot public, with no open ports on the router. Git ov
 
 ## Git pushes from the Mac
 
-The knot accepts pushes over HTTPS, through the tunnel. The settings are in the `.git/config` file of each repo. The `config`, `web` and `workers` repos have them.
+The knot accepts pushes over HTTPS, through the tunnel. The settings are in the `.git/config` file of each repo. The `blue-report`, `bsky-rss`, `config`, `web` and `workers` repos have them.
 
 - `origin`: fetches from GitHub. Pushes to GitHub and to the knot.
 - `tangled`: fetches from the knot and pushes to the knot.
